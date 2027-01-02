@@ -170,7 +170,12 @@ class CodenameScript extends FluxHScriptImproved
         named(haxe.io.Path.directory(Std.string(path)), [haxe.io.Path.withoutDirectory(Std.string(path))]);
     }
     var song = mod.codename.get(songId);
-    if (song != null) all('${song.path}/scripts');
+    if (song != null)
+    {
+      all('${song.path}/scripts');
+      all('${song.path}/scripts/${difficulty.toLowerCase()}');
+    }
+    all(mod.file('data/charts'));
     all(mod.file('songs'));
     named('data/events', events);
     named('data/characters', characters);
@@ -402,7 +407,8 @@ class CodenameScript extends FluxHScriptImproved
       return;
     }
     if (player && event.healthGain != gain) PsychNotes.setNoteField(data, hit.note, 'hitHealth', event.healthGain);
-    else if (!player && event.healthGain != 0) play.health += PsychMods.float(event.healthGain, 0);
+    // Lo que gana el rival te lo quita a ti.
+    else if (!player && event.healthGain != 0) play.health -= PsychMods.float(event.healthGain, 0);
     if (event.enableCamZooming != true) PsychNotes.setNoteField(data, hit.note, 'enableCamZooming', false);
     if (event.showSplash != true) hit.doesNotesplash = false;
     if (event.countScore != true) hit.score = 0;
